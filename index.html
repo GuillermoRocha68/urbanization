@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Urbanization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .disabled-choice {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .correct {
+            background-color: #c6f6d5 !important;
+            border-color: #38a169 !important;
+            color: #22543d !important;
+        }
+
+        .incorrect {
+            background-color: #fed7d7 !important;
+            border-color: #e53e3e !important;
+            color: #822727 !important;
+        }
+
+        .progress-bar-fill {
+            transition: width 0.4s ease-in-out;
+        }
+
+        #transcriptContainer {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <header class="bg-slate-800 p-6 text-white text-center">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Mr. Rocha’s English Class</h1>
+            <p class="text-slate-400 font-medium mt-1 uppercase tracking-widest text-sm">Topic: Urbanization</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-2">
+            <div id="progressBar" class="bg-blue-600 h-2 progress-bar-fill" style="width: 0%"></div>
+        </div>
+
+        <main class="p-6 md:p-10">
+            <!-- Info Step -->
+            <section id="step0" class="step-content active">
+                <h2 class="text-xl font-bold mb-6 border-b pb-2">Student Information</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Full Name</label>
+                        <input type="text" id="userName" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter your name...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Date</label>
+                        <input type="date" id="userDate" class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="nextStep(1)" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition">Start Lesson</button>
+                </div>
+            </section>
+
+            <!-- Warm Up -->
+            <section id="step1" class="step-content">
+                <h2 class="text-xl font-bold mb-4 text-blue-800">Warm-up Discussion</h2>
+                <div class="space-y-6">
+                    <div>
+                        <p class="font-medium mb-2">1. What are the main reasons why people choose to move from small villages to big cities?</p>
+                        <textarea class="w-full border p-3 rounded-lg" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-2">2. In your opinion, what is the most difficult part of living in a crowded city?</p>
+                        <textarea class="w-full border p-3 rounded-lg" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-2">3. How does a city change when too many people move there at the same time?</p>
+                        <textarea class="w-full border p-3 rounded-lg" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-2">4. How can we make big cities better places for families and children to live?</p>
+                        <textarea class="w-full border p-3 rounded-lg" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-2">5. Do you think it is better for the environment if people live in cities or in the countryside? Why?</p>
+                        <textarea class="w-full border p-3 rounded-lg" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(0)" class="bg-slate-200 px-6 py-3 rounded-xl font-bold">Back</button>
+                    <button onclick="nextStep(2)" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Next Activity</button>
+                </div>
+            </section>
+
+            <!-- Activity 1 -->
+            <section id="step2" class="step-content">
+                <h2 class="text-xl font-bold mb-4 text-blue-800">Activity 1: The History of Urbanization</h2>
+                <div class="mb-6 bg-black rounded-lg overflow-hidden flex flex-col items-center justify-center aspect-video text-white relative">
+                    <div class="text-center p-4">
+                        <p class="text-lg">Video: "video1"</p>
+                        <video class="mt-4 max-w-full h-auto" controls>
+                            <source src="video1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Transcript Toggle -->
+                <div class="mb-8">
+                    <button onclick="toggleTranscript()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-semibold transition text-sm border border-slate-300">
+                        <span id="transcriptIcon">👁️</span> <span id="transcriptBtnText">Show Transcript</span>
+                    </button>
+                    <div id="transcriptContainer" class="hidden mt-4 p-5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-sm leading-relaxed shadow-inner max-h-96 overflow-y-auto">
+                        Today, more than half of all people in the world live in an urban area. By mid-century, this will increase to 70%. But as recently as 100 years ago, only two out of 10 people lived in a city, and before that, it was even less. How have we reached such a high degree of urbanization, and what does it mean for our future? In the earliest days of human history, Humans were hunter-gatherers, often moving from place to place in search of food. But about 10,000 years ago, our ancestors began to learn the secrets of selective breeding and early agricultural techniques. For the first time, people could raise food rather than search for it, and this led to the development of semi-permanent villages for the first time in history. Why only semi-permanent, you might ask? at first the villages still had to relocate every few years as the soil became depleted. It was only with the advent of techniques like irrigation and soil tilling about 5,000 years ago that people could rely on a steady and long-term supply of food, making permanent settlements possible. And with the food surpluses that these techniques produced, it was no longer necessary for everyone to farm. This allowed the development of other specialized trades and by extension, cities. With cities now producing surplus food as well as tools, crafts, and other goods, there was now the possibility of commerce and interaction over longer distances. And as trade flourished, so did technologies that facilitated it, like carts, ships, roads, and ports. Of course, these things required even more labor to build and maintain, so more people were drawn from the countryside to the cities as more jobs and opportunities became available. If you think modern cities are overcrowded, you may be surprised to learn that some cities in 2000 B.C. had population densities nearly twice as high as that of Shanghai or Calcutta. One reason for this was that transportation was not widely available, so everything had to be within walking distance, including the few sources of clean water that existed then. And the land area of the city was further restricted by the need for walls to defend against attacks. The Roman Empire was able to develop infrastructure to overcome these limitations, but other than that, modern cities as we know them didn't really get their start until the Industrial Revolution, when new technology deployed on a mass scale allowed cities to expand and integrate further, establishing police, fire, and sanitation departments, as well as Rd. networks and later electricity distribution. So what is the future of cities? Global population is currently more than 7 billion and is predicted to top out around 10 billion. Most of this growth will occur in the urban areas of the world's poorest countries. So how will cities need to change to accommodate this growth? First, the world will need to seek ways to provide adequate food, sanitation and education for all people. Second, growth will need to happen in a way that does not damage the land that provides us with the goods and services that support the human population. Food production might move to vertical farms and skyscrapers, rooftop gardens, or vacant lots in city centers, while power will increasingly come from multiple sources of renewable energy. Instead of single-family homes, more residences will be built vertically. We may see buildings that contain everything that people need for their daily life, as well as smaller, self-sufficient cities focused on local and sustainable production. The future of cities is diverse, malleable, and creative, no longer built around a single industry, but reflecting an increasingly connected and global world.
+                    </div>
+                </div>
+
+                <div id="qSet1" class="space-y-8"></div>
+                <div class="mt-6">
+                    <button onclick="checkAnswers('qSet1')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                </div>
+                <div class="mt-12 flex justify-between">
+                    <button onclick="prevStep(1)" class="bg-slate-200 px-6 py-3 rounded-xl font-bold">Back</button>
+                    <button onclick="nextStep(3)" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Next Activity</button>
+                </div>
+            </section>
+
+            <!-- Activity 2 -->
+            <section id="step3" class="step-content">
+                <h2 class="text-xl font-bold mb-4 text-blue-800">Activity 2: Urban Lifestyles</h2>
+                <div id="qSet2" class="space-y-6">
+                    <div id="matchingProfiles" class="grid gap-4"></div>
+                    <div class="mt-8 p-6 bg-slate-100 rounded-xl">
+                        <div id="cityDescriptionList" class="text-sm space-y-6 text-slate-700"></div>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button onclick="checkAnswers('qSet2')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                </div>
+                <div class="mt-12 flex justify-between">
+                    <button onclick="prevStep(2)" class="bg-slate-200 px-6 py-3 rounded-xl font-bold">Back</button>
+                    <button onclick="nextStep(4)" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Next Activity</button>
+                </div>
+            </section>
+
+            <!-- Activity 3 -->
+            <section id="step4" class="step-content">
+                <h2 class="text-xl font-bold mb-4 text-blue-800">Activity 3: Gapped Text</h2>
+                <div id="qSet3" class="bg-slate-50 p-6 rounded-xl border leading-relaxed text-slate-800">
+                    <p class="mb-4">
+                        Urban sprawl represents the rapid and often uncontrolled expansion of metropolitan areas into the surrounding countryside. While this process allows for larger homes and more private space, it comes with significant social and environmental consequences. Initially, as residents move further from the city center, the demand for new roads and highways skyrockets. 
+                        <strong class="text-blue-600">[ GAP 1 ]</strong>. This creates a cycle of dependency where public transportation becomes inefficient and underfunded.
+                    </p>
+                    <p class="mb-4">
+                        Environmentally, the impact is equally severe. Large tracts of forest and farmland are paved over to accommodate suburban housing developments. 
+                        <strong class="text-blue-600">[ GAP 2 ]</strong>. Furthermore, the increased use of asphalt and concrete contributes to the 'urban heat island' effect, raising local temperatures significantly. 
+                        <strong class="text-blue-600">[ GAP 3 ]</strong>. Without natural soil to absorb rainfall, cities must build complex and expensive drainage systems to prevent flooding.
+                    </p>
+                    <p class="mb-4">
+                        Socially, sprawl can lead to a sense of isolation. Unlike traditional city centers where shops, offices, and homes are integrated, suburban designs often separate these functions by long distances. 
+                        <strong class="text-blue-600">[ GAP 4 ]</strong>. This lack of 'third places'—social spaces outside of work and home—can diminish the sense of community. 
+                        <strong class="text-blue-600">[ GAP 5 ]</strong>. However, many planners now argue that 'New Urbanism' could be the solution.
+                    </p>
+                    <p class="mb-4">
+                        This design philosophy encourages high-density living and mixed-use zoning. 
+                        <strong class="text-blue-600">[ GAP 6 ]</strong>. By bringing everything closer together, we can reduce our reliance on cars and revitalize local economies. 
+                        <strong class="text-blue-600">[ GAP 7 ]</strong>. Ultimately, the future of our cities depends on whether we prioritize convenience or sustainability.
+                    </p>
+                    <div id="gappedChoicesContainer" class="mt-10 space-y-8"></div>
+                </div>
+                <div class="mt-6">
+                    <button onclick="checkAnswers('qSet3')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                </div>
+                <div class="mt-12 flex justify-between">
+                    <button onclick="prevStep(3)" class="bg-slate-200 px-6 py-3 rounded-xl font-bold">Back</button>
+                    <button onclick="nextStep(5)" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Next Activity</button>
+                </div>
+            </section>
+
+            <!-- Activity 4 -->
+            <section id="step5" class="step-content">
+                <h2 class="text-xl font-bold mb-4 text-blue-800">Activity 4: Megacities Reading</h2>
+                <div class="bg-white border p-6 rounded-xl shadow-sm mb-8 text-sm leading-relaxed text-slate-700">
+                    <p class="mb-4">In the contemporary era, the phenomenon of the 'megacity'—an urban area with a population exceeding ten million—has redefined the global landscape. While historical giants like Rome and London set the stage for urbanization, modern megacities like Tokyo, Delhi, and Shanghai operate on a scale previously unimaginable. These urban behemoths serve as primary engines of economic growth, producing a disproportionate share of national GDP. However, the sheer density of these regions presents logistical hurdles that test the limits of modern engineering and social policy.</p>
+                    <p class="mb-4">One of the most pressing issues is the provision of affordable housing. As millions migrate from rural areas in search of better wages, the demand for space drives property prices to astronomical heights. This often results in the proliferation of informal settlements on the city's outskirts, where residents lack access to basic sanitation and electricity. To combat this, some governments have experimented with 'satellite cities'—smaller, planned communities linked to the main hub by high-speed rail. These efforts aim to distribute the population more evenly and reduce the strain on central infrastructure.</p>
+                    <p>Sustainability is another critical frontier. Megacities are massive consumers of energy and water, often depleting local resources at an unsustainable rate. Forward-thinking architects are now looking toward 'biophilic design,' which integrates natural elements like indoor forests and water filtration systems into high-rise buildings. Additionally, the transition to circular economies—where waste from one industry becomes the raw material for another—is becoming a necessity rather than a luxury. As we look toward 2050, the success of these megacities will likely dictate the overall health of our global environment.</p>
+                </div>
+                <div id="qSet4" class="space-y-8"></div>
+                <div class="mt-6">
+                    <button onclick="checkAnswers('qSet4')" class="bg-green-600 text-white px-6 py-2 rounded-lg font-bold">Check Answers</button>
+                </div>
+                <div class="mt-12 flex justify-between">
+                    <button onclick="prevStep(4)" class="bg-slate-200 px-6 py-3 rounded-xl font-bold">Back</button>
+                    <button onclick="submitAll()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold">Submit Final Results</button>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section id="step6" class="step-content">
+                <div id="resultsContainer" class="text-center">
+                    <h2 class="text-3xl font-bold mb-2">Worksheet Results</h2>
+                    <p id="resultMeta" class="text-slate-500 mb-8"></p>
+                    <div class="bg-slate-100 p-6 rounded-2xl mb-8">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="font-bold">Overall Score</span>
+                            <span id="percentText" class="text-2xl font-black text-blue-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-300 h-8 rounded-full overflow-hidden">
+                            <div id="scoreBar" class="bg-blue-600 h-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="location.reload()" class="bg-slate-800 text-white px-10 py-4 rounded-xl font-bold">Retry</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        let currentStep = 0;
+        let score = 0;
+        const maxScore = 29;
+        const sessionAnswers = { qSet1: {}, qSet2: {}, qSet3: {}, qSet4: {} };
+        const checkedSets = new Set();
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        const act1Data = [
+            { q: "What percentage of the world is expected to live in cities by mid-century?", options: ["50%", "70%", "20%"], correct: "70%" },
+            { q: "What discovery 10,000 years ago led to semi-permanent villages?", options: ["Irrigation", "Steam engines", "Selective breeding and agriculture"], correct: "Selective breeding and agriculture" },
+            { q: "Why were early villages only 'semi-permanent'?", options: ["Soil depletion", "Constant wars", "Lack of building materials"], correct: "Soil depletion" },
+            { q: "Which technique allowed for permanent settlements about 5,000 years ago?", options: ["Hunting", "Irrigation and tilling", "Industrial manufacturing"], correct: "Irrigation and tilling" },
+            { q: "What did food surpluses allow people to do?", options: ["Eat more meals a day", "Stop working entirely", "Develop specialized trades"], correct: "Develop specialized trades" },
+            { q: "Why were cities in 2000 B.C. denser than modern cities like Shanghai?", options: ["Everything had to be walking distance", "They had too many cars", "People preferred small rooms"], correct: "Everything had to be walking distance" },
+            { q: "Which era brought sanitation, police, and electricity to modern cities?", options: ["The Bronze Age", "The Industrial Revolution", "The Neolithic Period"], correct: "The Industrial Revolution" },
+            { q: "How might food production change in future cities?", options: ["It will only happen in the country", "People will stop eating vegetables", "Moving to vertical farms and skyscrapers"], correct: "Moving to vertical farms and skyscrapers" }
+        ];
+
+        const act2Profiles = [
+            { name: "Marco (IT Consultant)", desc: "Marco is looking for a 'Smart City' environment that utilizes advanced IoT technology to manage resources efficiently. He wants to live in a place where digital sensors monitor traffic flow and automated recycling systems ensure zero waste. His priority is a highly connected, data-driven urban lifestyle with high-tech infrastructure and seamless integration.", answer: "F" },
+            { name: "Elena (Environmental Scientist)", desc: "Elena is deeply committed to ecological preservation and urban self-sufficiency. She seeks a city that prioritizes green spaces and local food production through innovative architectural designs. Her ideal home would be in a metropolis that features extensive rooftop gardens and vertical farms, reducing the carbon footprint while providing fresh produce to urban dwellers.", answer: "C" },
+            { name: "Arthur (History Professor)", desc: "Arthur is a researcher focused on ancient civilizations and urban morphology. He is looking for a city that has preserved its historical roots, specifically those dating back to the Roman Empire. He requires a location where he can study original defense walls, stone-paved roads, and the legacy of 5,000-year-old water management systems.", answer: "A" },
+            { name: "Julian (Aspiring Engineer)", desc: "Julian is fascinated by the technological shift of the 19th century. He wants to move to a city that still reflects the architectural and logistical influence of the Industrial Revolution. He is interested in Victorian-era brickwork, historic steam-powered industrial sites, and the expansive rail networks that first connected cities to the countryside.", answer: "B" },
+            { name: "Sarah (Young Parent)", desc: "Sarah is prioritizing safety and accessibility for her growing family. She is looking for a pedestrian-focused urban area where cars are not a necessity for daily life. Her main requirements are that schools, parks, and clean water sources are within a short walking distance, reminiscent of the high-density layouts found in ancient settlements.", answer: "H" },
+            { name: "Victor (Urban Planner)", desc: "Victor is interested in the logistics of extreme population density and vertical expansion. He seeks a modern megacity where the architecture maximizes limited land area through skyscrapers that function as vertical neighborhoods. He wants to study how millions of residents can coexist comfortably in a compact, highly integrated environment that avoids horizontal sprawl.", answer: "G" },
+            { name: "Lily (Artist)", desc: "Lily is searching for a vibrant, diverse, and culturally rich city that is no longer defined by a single major industry. She needs a global hub that supports creative expression and sustainable living. Her ideal city should be malleable and adaptive, reflecting the interconnected nature of the modern world through various artistic venues.", answer: "D" },
+            { name: "Sam (Student)", desc: "Sam is looking for a forward-thinking city that balances education with environmental responsibility. He wants to attend a university in a place where modern buildings are entirely powered by renewable energy. His priority is a city that offers top-tier sanitation and public services while remaining committed to long-term sustainability and social progress.", answer: "E" }
+        ];
+
+        const act2Cities = [
+            { id: "A", title: "City A", text: "City A is a Mediterranean marvel that serves as a living museum for historians. The city layout is defined by ancient Roman infrastructure, including impressive stone aqueducts and robust defense walls that were originally built to protect the population from external attacks. Visitors and residents alike can walk along paved roads that have existed for centuries, witnessing the evolution of 5,000-year-old engineering techniques. It remains a primary location for those interested in the transition from early settlements to permanent, fortified historical metropolises." },
+            { id: "B", title: "City B", text: "City B rose to prominence during the height of the 19th-century Industrial Revolution and has carefully preserved its heritage. The skyline is dotted with historic brick factories and tall chimneys, now repurposed into modern lofts. The city is built around a massive, complex rail network that revolutionized transportation and trade. It offers a unique atmosphere where the legacy of steam power and mass production meets modern urban living, maintaining the grit and architectural beauty of the Victorian industrial era." },
+            { id: "C", title: "City C", text: "City C is a pioneer in sustainable urbanism, focusing heavily on reducing the environmental impact of high-density living. Every available horizontal and vertical surface is utilized for greenery, from expansive rooftop gardens to sophisticated vertical farms integrated into skyscrapers. This city produces a significant portion of its own food locally, significantly reducing the need for transport from rural areas. It serves as a global model for ecological resilience, combining modern architecture with a return to localized, nature-based food production systems." },
+            { id: "D", title: "City D", text: "City D is a truly global metropolis that has successfully moved beyond its industrial past. It is a diverse and malleable hub for creativity, hosting international festivals and artistic collaborations year-round. The city’s identity is not tied to a single commodity or factory; instead, it thrives on the exchange of ideas and cultural diversity. It features a mix of historic neighborhoods and modern creative districts, offering an adaptive environment that reflects the interconnectedness of our 21st-century global society and digital economy." },
+            { id: "E", title: "City E", text: "City E is a self-sufficient municipality that prioritizes education and clean technology. All public buildings and residential complexes are powered by a decentralized grid of renewable energy sources, including solar and wind. The city boasts one of the highest literacy rates and best-funded sanitation departments in the world, ensuring a high quality of life for all citizens. It is designed as a learning center where students and researchers work together to develop the next generation of sustainable urban solutions." },
+            { id: "F", title: "City F", text: "City F is at the absolute forefront of the 'Smart City' movement, utilizing a dense network of digital sensors and artificial intelligence. This technology monitors everything from real-time traffic congestion to air quality and energy consumption. The city's automated waste management system is so efficient that it achieves near-zero landfill usage. It offers a seamless, high-tech experience for residents who value data-driven efficiency and the latest advancements in urban logistics, making it a playground for technology enthusiasts and IT professionals." },
+            { id: "G", title: "City G", text: "City G is a hyper-dense metropolis that has mastered the art of vertical living to house its 15 million residents. The architecture is characterized by massive, interconnected skyscrapers that contain residential units, offices, parks, and shopping centers all within a single vertical structure. By building up rather than out, the city has prevented urban sprawl and preserved the surrounding natural landscape. It is an engineering marvel that demonstrates how extreme population density can be managed through intelligent, three-dimensional urban planning and integration." },
+            { id: "H", title: "City H", text: "City H is designed around the '10-minute walk' philosophy, emphasizing human-scale development over automotive convenience. The city is divided into small, self-sufficient neighborhoods where every necessity—including fresh water, schools, grocery stores, and healthcare—is accessible on foot. This layout mirrors the density of ancient cities but adds modern safety and sanitation standards. It is an ideal environment for families and those seeking a quiet, community-focused lifestyle where the noise and danger of heavy traffic are virtually non-existent." }
+        ];
+
+        const act3Gaps = [
+            { id: 1, options: ["A) This results in longer commute times and increased carbon emissions.", "B) Soil in the area is quickly depleted by agriculture.", "C) Walls are built to defend the city from attacks."], correct: "A" },
+            { id: 2, options: ["A) This loss of biodiversity destabilizes the local ecosystem.", "B) Farmers begin to grow food in vertical skyscrapers.", "C) Industrial factories are converted into modern artist lofts."], correct: "A" },
+            { id: 3, options: ["A) Additionally, the expansion reduces the amount of permeable land available.", "B) The Roman Empire provided the first public sanitation.", "C) Megacities are defined as having 10 million residents."], correct: "A" },
+            { id: 4, options: ["A) Residents find themselves driving miles just to buy basic groceries.", "B) Irrigation systems allow for permanent food supplies.", "C) Most growth occurs in the world's poorest countries."], correct: "A" },
+            { id: 5, options: ["A) Consequently, social interactions become functional rather than spontaneous.", "B) Hunter-gatherers moved from place to place.", "C) Buildings contain everything people need for daily life."], correct: "A" },
+            { id: 6, options: ["A) This approach places homes, workplaces, and shops within walking distance.", "B) Steam engines allowed cities to expand for the first time.", "C) Modular buildings are assembled quickly and sustainably."], correct: "A" },
+            { id: 7, options: ["A) Such changes are essential if we are to accommodate 10 billion people.", "B) 20% of people lived in cities 100 years ago.", "C) Walls restricted the land area of ancient cities."], correct: "A" }
+        ];
+
+        const act4Questions = [
+            { q: "What is the primary function of megacities according to the text?", options: ["A) They act as massive economic engines for their nations.", "B) They provide free housing for rural migrants.", "C) They preserve traditional rural lifestyles."], correctLetter: "A" },
+            { q: "Why are informal settlements common in megacities?", options: ["A) High demand makes property prices unaffordable.", "B) People prefer living without electricity.", "C) There is too much land available for everyone."], correctLetter: "A" },
+            { q: "What is the purpose of 'satellite cities'?", options: ["A) To spread out the population and ease the pressure on main cities.", "B) To launch rockets into space for urban research.", "C) To increase the reliance on private automobiles."], correctLetter: "A" },
+            { q: "How does 'biophilic design' attempt to help cities?", options: ["A) By incorporating nature into urban high-rise structures.", "B) By removing all technology from modern buildings.", "C) By building cities only in forests."], correctLetter: "A" },
+            { q: "What does the text suggest about a 'circular economy'?", options: ["A) It turns waste from one process into resources for another.", "B) It is a system where money only moves in circles.", "C) It is a luxury that only rich countries can afford."], correctLetter: "A" },
+            { q: "What is predicted to happen by the year 2050?", options: ["A) Megacity success will determine the world's environmental health.", "B) All cities will disappear and people will return to farming.", "C) The population of megacities will drop below one million."], correctLetter: "A" }
+        ];
+
+        function toggleTranscript() {
+            const container = document.getElementById('transcriptContainer');
+            const btnText = document.getElementById('transcriptBtnText');
+            const icon = document.getElementById('transcriptIcon');
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                btnText.innerText = "Hide Transcript";
+                icon.innerText = "🙈";
+            } else {
+                container.classList.add('hidden');
+                btnText.innerText = "Show Transcript";
+                icon.innerText = "👁️";
+            }
+        }
+
+        function initActivities() {
+            // Act 1
+            const act1Container = document.getElementById('qSet1');
+            act1Data.forEach((item, idx) => {
+                const block = document.createElement('div');
+                block.className = "question-block";
+                block.dataset.correct = item.correct;
+                block.innerHTML = `
+                    <p class="font-bold mb-3">${idx + 1}. ${item.q}</p>
+                    <div class="grid gap-2">
+                        ${shuffle([...item.options]).map(opt => `<button onclick="selectOption(this, '${opt}')" class="option border p-3 rounded-lg text-left hover:bg-slate-50 transition">${opt}</button>`).join('')}
+                    </div>
+                `;
+                act1Container.appendChild(block);
+            });
+
+            // Act 2
+            const profileContainer = document.getElementById('matchingProfiles');
+            shuffle([...act2Profiles]).forEach(p => {
+                const div = document.createElement('div');
+                div.className = "bg-blue-50 p-6 rounded-xl border border-blue-100";
+                div.innerHTML = `
+                    <p class="font-bold text-blue-900 mb-2">${p.name}</p>
+                    <p class="text-sm text-slate-700 mb-4 italic">"${p.desc}"</p>
+                    <select class="question-select border p-2 rounded-lg w-full" data-answer="${p.answer}">
+                        <option value="">Select City...</option>
+                        ${act2Cities.map(c => `<option value="${c.id}">${c.title}</option>`).join('')}
+                    </select>
+                `;
+                profileContainer.appendChild(div);
+            });
+            const cityList = document.getElementById('cityDescriptionList');
+            shuffle([...act2Cities]).forEach(c => {
+                const div = document.createElement('div');
+                div.className = "bg-white p-4 rounded-lg border border-slate-200 shadow-sm";
+                div.innerHTML = `<h4 class="font-bold text-blue-600">${c.title}</h4><p>${c.text}</p>`;
+                cityList.appendChild(div);
+            });
+
+            // Act 3
+            const gapContainer = document.getElementById('gappedChoicesContainer');
+            act3Gaps.forEach(g => {
+                const div = document.createElement('div');
+                div.className = "question-block p-4 border rounded-xl bg-white";
+                div.dataset.correctLetter = g.correct;
+                div.innerHTML = `
+                    <p class="font-bold mb-3 text-blue-800">Gap ${g.id}:</p>
+                    <div class="grid gap-2">
+                        ${shuffle([...g.options]).map(opt => `<button onclick="selectOption(this, '${opt[0]}')" class="option border p-3 rounded-lg text-left hover:bg-blue-50 transition">${opt}</button>`).join('')}
+                    </div>
+                `;
+                gapContainer.appendChild(div);
+            });
+
+            // Act 4
+            const q4Container = document.getElementById('qSet4');
+            act4Questions.forEach((q, idx) => {
+                const div = document.createElement('div');
+                div.className = "question-block p-4 border rounded-xl bg-white";
+                div.dataset.correctLetter = q.correctLetter;
+                div.innerHTML = `
+                    <p class="font-bold mb-3">${idx+1}. ${q.q}</p>
+                    <div class="grid gap-2">
+                        ${shuffle([...q.options]).map(opt => `<button onclick="selectOption(this, '${opt[0]}')" class="option border p-3 rounded-lg text-left hover:bg-blue-50 transition">${opt}</button>`).join('')}
+                    </div>
+                `;
+                q4Container.appendChild(div);
+            });
+        }
+
+        function nextStep(n) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = n;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            const bar = document.getElementById('progressBar');
+            bar.style.width = (currentStep / 5) * 100 + '%';
+            window.scrollTo(0, 0);
+        }
+
+        function prevStep(n) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            currentStep = n;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            const bar = document.getElementById('progressBar');
+            bar.style.width = (currentStep / 5) * 100 + '%';
+            window.scrollTo(0, 0);
+        }
+
+        function selectOption(btn, val) {
+            const parent = btn.closest('.question-block');
+            const setId = btn.closest('[id^="qSet"]').id || btn.closest('#gappedChoicesContainer').parentElement.id;
+            parent.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                opt.classList.add('bg-white');
+            });
+            btn.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+            btn.classList.remove('bg-white');
+            const qIdx = Array.from(parent.parentElement.children).indexOf(parent);
+            sessionAnswers[setId][qIdx] = val;
+        }
+
+        function checkAnswers(setId) {
+            if (checkedSets.has(setId)) return;
+            const container = document.getElementById(setId);
+            
+            if (setId === 'qSet2') {
+                container.querySelectorAll('.question-select').forEach(sel => {
+                    if (sel.value === sel.dataset.answer) { sel.classList.add('correct'); score++; }
+                    else { sel.classList.add('incorrect'); }
+                    sel.disabled = true;
+                });
+            } else {
+                const blocks = (setId === 'qSet3') ? container.querySelectorAll('.question-block') : container.querySelectorAll('.question-block');
+                blocks.forEach((block, idx) => {
+                    const correct = block.dataset.correct || block.dataset.correctLetter;
+                    const userVal = sessionAnswers[setId][idx];
+                    
+                    block.querySelectorAll('.option').forEach(opt => {
+                        const optVal = (setId === 'qSet1') ? opt.innerText : opt.innerText[0];
+                        if (optVal === correct) opt.classList.add('correct');
+                        if (userVal === optVal && userVal !== correct) opt.classList.add('incorrect');
+                        opt.classList.add('disabled-choice');
+                    });
+                    if (userVal === correct) score++;
+                });
+            }
+            checkedSets.add(setId);
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerText = "Locked";
+            btn.classList.add('opacity-50');
+        }
+
+        function submitAll() {
+            const name = document.getElementById('userName').value || "Student";
+            document.getElementById('resultMeta').innerText = `Completed by ${name}`;
+            const percent = Math.round((score / maxScore) * 100);
+            document.getElementById('percentText').innerText = percent + "%";
+            document.getElementById('scoreBar').style.width = percent + "%";
+            nextStep(6);
+        }
+
+        window.onload = () => {
+            document.getElementById('userDate').value = new Date().toISOString().split('T')[0];
+            initActivities();
+        };
+    </script>
+</body>
+</html>
